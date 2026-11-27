@@ -1,0 +1,12 @@
+messages:
+  prefix: "&8[&c&lDonatTroll&8] &r"
+  no-permission: "&cУ вас недостаточно прав! Нужен донат с правами '*'."
+  reloaded: "&aКонфигурация плагина успешно перезагружена!"
+  player-offline: "&cИгрок не в сети!"
+  troll-started: "&aВы запустили троллинг &e%type% &aна игрока &b%target%&a!"
+
+settings:
+  real-ban-on-ban-anim: false
+  ban-command: "ban %player% Вы были наказаны администрацией!"
+  tck-command: "kick %player% &cВас забрал бусик ТЦК!"
+  kick-command: "kick %player% &eВас красиво кикнули с сервера!"
