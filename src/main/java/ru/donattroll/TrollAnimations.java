@@ -149,7 +149,7 @@ public class TrollAnimations {
                             target.addPotionEffect(new PotionEffect(PotionEffectType.NAUSEA, 200, 2));
                             target.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 100, 1));
                         }
-                        world.playSound(current, Sound.IRON_DOOR_CLOSE, 2.0f, 0.8f);
+                        world.playSound(current, Sound.BLOCK_IRON_DOOR_CLOSE, 2.0f, 0.8f);
                     }
                 } else {
                     Vector flyAway = finalDir.clone().multiply(0.7).setY(0.35);
