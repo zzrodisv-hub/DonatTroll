@@ -26,9 +26,6 @@ public class TrollAnimations {
         PSY_VAN
     }
 
-    /**
-     * УПРАВЛЯЕМЫЙ ТРАНСПОРТ ДЛЯ ИГРОКА (танк, мотоцикл, спорткар, вертолёт, бусик ТЦК, машина психбольницы)
-     */
     public static void startDrivableVehicle(DonatTrollPlugin plugin, Player driver, VehicleType type) {
         Location startLoc = driver.getLocation().clone();
         World world = startLoc.getWorld();
@@ -146,10 +143,6 @@ public class TrollAnimations {
         }.runTaskTimer(plugin, 0L, 1L);
     }
 
-    /**
-     * БУСИК ТЦК И МАШИНА ПСИХБОЛЬНИЦЫ:
-     * Подъезжает к жертве, из него выходят 3 типа, хватают игрока, сажают внутрь и увозят.
-     */
     public static void startCrewCaptureBus(DonatTrollPlugin plugin, Player target, boolean isTck) {
         World world = target.getWorld();
         Location tLoc = target.getLocation();
@@ -174,7 +167,7 @@ public class TrollAnimations {
 
         new BukkitRunnable() {
             int tick = 0;
-            int phase = 0; // 0 = едем к жертве, 1 = выходят 3 типа и хватают, 2 = увозим внутрь бусика
+            int phase = 0;
 
             @Override
             public void run() {
@@ -206,7 +199,6 @@ public class TrollAnimations {
                     } else {
                         phase = 1;
                         tick = 0;
-                        // Спавним 3 типа из бусика
                         double[][] offsets = {
                                 {-1.5, 0.0, 1.2},
                                 {1.5, 0.0, 1.2},
@@ -214,12 +206,13 @@ public class TrollAnimations {
                         };
                         for (int i = 0; i < 3; i++) {
                             Location memberLoc = busLoc.clone().add(offsets[i][0], offsets[i][1], offsets[i][2]);
+                            final int memberNum = i + 1;
                             Zombie member = world.spawn(memberLoc, Zombie.class, z -> {
                                 z.setBaby(false);
                                 z.setShouldBurnInDay(false);
                                 z.setAI(false);
                                 z.setSilent(true);
-                                z.setCustomName(isTck ? "§2§lСотрудник ТЦК #" + (i + 1) : "§f§lСанитар #" + (i + 1));
+                                z.setCustomName(isTck ? "§2§lСотрудник ТЦК #" + memberNum : "§f§lСанитар #" + memberNum);
                                 z.setCustomNameVisible(true);
                                 if (z.getEquipment() != null) {
                                     z.getEquipment().setHelmet(new ItemStack(isTck ? Material.LEATHER_HELMET : Material.WHITE_WOOL));
@@ -239,7 +232,6 @@ public class TrollAnimations {
                         world.playSound(busLoc, Sound.BLOCK_IRON_DOOR_CLOSE, 2.0f, 0.8f);
                     }
                 } else if (phase == 1) {
-                    // 3 типа подходят к игроку и хватают его
                     Location tPos = target.getLocation();
                     for (int i = 0; i < crew.size(); i++) {
                         Zombie m = crew.get(i);
@@ -252,7 +244,6 @@ public class TrollAnimations {
                     target.setVelocity(new Vector(0, 0.05, 0));
 
                     if (tick >= 30) {
-                        // Сажаем в бусик и убираем выбежавших на борт
                         crew.forEach(Entity::remove);
                         crew.clear();
                         phase = 2;
@@ -261,7 +252,6 @@ public class TrollAnimations {
                                 isTck ? "§aУвозят в неизвестном направлении..." : "§cУвозят в психбольницу...", 5, 60, 10);
                     }
                 } else {
-                    // Увозим игрока внутри бусика вверх и вперёд
                     Vector flyAway = finalDir.clone().multiply(0.75).setY(0.35);
                     Location next = busLoc.add(flyAway);
                     bus.forEach(bd -> bd.teleport(next));
