@@ -3,7 +3,8 @@ messages:
   no-permission: "&cУ вас недостаточно прав! Нужен донат с правами '*'."
   reloaded: "&aКонфигурация плагина успешно перезагружена!"
   player-offline: "&cИгрок не в сети!"
-  troll-started: "&aВы запустили троллинг &e%type% &aна игрока &b%target%&a!"
+  troll-started: "&aВы запустили &e%type% &aна игрока &b%target%&a!"
+  vehicle-spawned: "&aВы призвали транспорт: &e%vehicle%&a! Управляйте взглядом."
 
 settings:
   real-ban-on-ban-anim: false

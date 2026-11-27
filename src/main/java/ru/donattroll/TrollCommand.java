@@ -66,7 +66,7 @@ public class TrollCommand implements CommandExecutor {
 
         int slot = 0;
         for (Player target : Bukkit.getOnlinePlayers()) {
-            if (slot >= 54) break;
+            if (slot >= 45) break;
             ItemStack head = new ItemStack(Material.PLAYER_HEAD);
             SkullMeta meta = (SkullMeta) head.getItemMeta();
             meta.setOwningPlayer(target);
@@ -80,6 +80,68 @@ public class TrollCommand implements CommandExecutor {
             head.setItemMeta(meta);
             inv.setItem(slot++, head);
         }
+
+        inv.setItem(49, createItem(Material.MINECART, "§6§l🚗 Личный транспорт (Кататься самому)", List.of(
+                "§7Сесть за руль танка, мотоцикла,",
+                "§7спорткара, бусика или вертолёта!",
+                "",
+                "§eНажмите, чтобы открыть гараж"
+        )));
+
+        admin.openInventory(inv);
+    }
+
+    public static void openGarageMenu(Player admin) {
+        Inventory inv = Bukkit.createInventory(null, 36, ChatColor.DARK_GREEN + "§lDonatTroll §8| §0Гараж техники");
+
+        ItemStack glass = createItem(Material.BLACK_STAINED_GLASS_PANE, " ", List.of());
+        for (int i = 0; i < 36; i++) {
+            inv.setItem(i, glass);
+        }
+
+        inv.setItem(10, createItem(Material.GREEN_TERRACOTTA, "§2§l🛡 Тяжёлый Танк", List.of(
+                "§7Гусеницы, башня и пушка!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть за руль"
+        )));
+
+        inv.setItem(12, createItem(Material.OBSIDIAN, "§8§l🏍 Мотоцикл", List.of(
+                "§7Быстрый двухколёсный байк!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть за руль"
+        )));
+
+        inv.setItem(14, createItem(Material.RED_CONCRETE, "§c§l🏎 Спорткар", List.of(
+                "§7Скоростной красный спорткар со спойлером!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть за руль"
+        )));
+
+        inv.setItem(16, createItem(Material.IRON_BLOCK, "§7§l🚁 Боевой Вертолёт", List.of(
+                "§7Вращающийся винт и свободный полёт!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть в кабину"
+        )));
+
+        inv.setItem(21, createItem(Material.GREEN_CONCRETE, "§2§l🚐 Бусик ТЦК (Личный)", List.of(
+                "§7Прокатитесь на бусике ТЦК сами!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть за руль"
+        )));
+
+        inv.setItem(23, createItem(Material.WHITE_CONCRETE, "§f§l🚑 Машина Психбольницы (Личная)", List.of(
+                "§7Прокатитесь на машине психбольницы сами!",
+                "§7Управление взглядом, Shift — выход",
+                "",
+                "§eНажмите, чтобы сесть за руль"
+        )));
+
+        inv.setItem(31, createItem(Material.ARROW, "§b« Назад к выбору игрока", List.of()));
 
         admin.openInventory(inv);
     }
@@ -100,18 +162,18 @@ public class TrollCommand implements CommandExecutor {
                 "§eНажмите, чтобы запустить"
         )));
 
-        inv.setItem(12, createItem(Material.GREEN_CONCRETE, "§2§l🚐 Бусик ТЦК", List.of(
-                "§7К игроку подъезжает зелёный микроавтобус,",
-                "§7заталкивает жертву внутрь, увозит в небо",
-                "§7и кикает с сервера!",
+        inv.setItem(12, createItem(Material.GREEN_CONCRETE, "§2§l🚐 Бусик ТЦК (3 типа + захват)", List.of(
+                "§7Подъезжает бусик ТЦК, выходят 3 типа,",
+                "§7хватают игрока, сажают внутрь,",
+                "§7увозят в небо и кикают!",
                 "",
                 "§eНажмите, чтобы вызвать"
         )));
 
-        inv.setItem(14, createItem(Material.WHITE_CONCRETE, "§f§l🚑 Машина Психбольницы", List.of(
-                "§7Приезжает карета скорой с сиреной,",
-                "§7надевает на игрока смирительную рубашку",
-                "§7(слепота + тошнота) и увозит в дурку!",
+        inv.setItem(14, createItem(Material.WHITE_CONCRETE, "§f§l🚑 Психбольница (3 типа + захват)", List.of(
+                "§7Приезжает машина психбольницы с сиреной,",
+                "§7выходят 3 санитара, берут игрока,",
+                "§7сажают внутрь и увозят в дурку!",
                 "",
                 "§eНажмите, чтобы вызвать"
         )));
@@ -146,16 +208,15 @@ public class TrollCommand implements CommandExecutor {
         )));
 
         inv.setItem(30, createItem(Material.ANVIL, "§4§l🔨 Анимация Бана", List.of(
-                "§7Игрока поднимает в воздух в клетке из",
-                "§7барьеров, бьют молнии, на голову падает",
-                "§7наковальня и происходит кик/бан!",
+                "§7Игрока поднимает в воздух,",
+                "§7бьют молнии и происходит кик/бан!",
                 "",
                 "§eНажмите, чтобы наказать"
         )));
 
         inv.setItem(32, createItem(Material.LEATHER_BOOTS, "§e§l👢 Анимация Кика (Пинок)", List.of(
                 "§7Гигантский пинок отправляет игрока",
-                "§7в полёт за пределы карты и кикает!",
+                "§7в полёт и кикает с сервера!",
                 "",
                 "§eНажмите, чтобы кикнуть"
         )));

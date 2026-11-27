@@ -23,7 +23,7 @@ public class DonatTrollPlugin extends JavaPlugin {
         getCommand("donattroll").setExecutor(cmd);
 
         getServer().getPluginManager().registerEvents(new GuiListener(this), this);
-        getLogger().info("DonatTroll успешно запущен на ядре 1.21!");
+        getLogger().info("DonatTroll от автора zrodisv запущен на ядре 1.21!");
     }
 
     @Override

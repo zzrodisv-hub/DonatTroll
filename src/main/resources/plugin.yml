@@ -2,12 +2,12 @@ name: DonatTroll
 version: 1.0.0
 main: ru.donattroll.DonatTrollPlugin
 api-version: '1.21'
-authors: [DonatDev]
-description: Донат-троллинг с 3D техникой, ракетами и управляемым дроном
+authors: [zrodisv]
+description: Донат-троллинг, управляемый транспорт и экипажи захвата
 
 commands:
   troll:
-    description: Открыть меню донат-троллинга
+    description: Открыть меню донат-троллинга и личного транспорта
     usage: /troll [игрок]
     permission: donattroll.use
   donattroll:
