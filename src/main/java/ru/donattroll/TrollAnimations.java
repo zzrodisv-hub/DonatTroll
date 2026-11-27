@@ -222,7 +222,7 @@ public class TrollAnimations {
                                 z.setCustomName(isTck ? "§2§lСотрудник ТЦК #" + (i + 1) : "§f§lСанитар #" + (i + 1));
                                 z.setCustomNameVisible(true);
                                 if (z.getEquipment() != null) {
-                                    z.getEquipment().setHelmet(new ItemStack(isTck ? Material.GREEN_HELMET : Material.WHITE_WOOL));
+                                    z.getEquipment().setHelmet(new ItemStack(isTck ? Material.LEATHER_HELMET : Material.WHITE_WOOL));
                                     z.getEquipment().setItem(EquipmentSlot.HAND, new ItemStack(isTck ? Material.IRON_SHOVEL : Material.MILK_BUCKET));
                                 }
                             });
